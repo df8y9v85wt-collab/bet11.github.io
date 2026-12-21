@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1412%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%2310b981%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EE%3C/text%3E%3C/svg%3E">
+<title>EVEBET — Lounge &amp; Hub</title>
+<style>
+:root {
+  --bg: #070b0a;
+  --surface: #0e1614;
+  --surface-elevated: #14201d;
+  --surface-glass: rgba(14, 22, 20, 0.78);
+  --border: rgba(16, 185, 129, 0.18);
+  --border-strong: rgba(16, 185, 129, 0.38);
+  --accent: #10b981;
+  --accent-light: #6ee7b7;
+  --accent-amber: #f59e0b;
+  --text: #f1f5f4;
+  --muted: #849992;
+  --danger: #fb7185;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body, .sidebar, .table-box {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar, .sidebar::-webkit-scrollbar, .table-box::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.07), transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+
+/* ================= LOGIN SCREEN (SPLIT VIEW) ================= */
+.auth-stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+.auth-visual {
+  position: relative;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 10, 0.94) 68%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 64px);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+  bottom: -120px;
+  left: -80px;
+  pointer-events: none;
+}
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--text);
+}
+.auth-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #047857);
+  display: grid;
+  place-items: center;
+  color: #05120e;
+  font-weight: 900;
+  font-size: 18px;
+}
+.auth-copy h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.25;
+  margin: 0 0 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.auth-copy h2 span { color: var(--accent-light); }
+.auth-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 440px;
+  margin: 0;
+}
+.auth-metrics {
+  display: flex;
+  gap: 28px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+}
+.auth-metrics div strong {
+  display: block;
+  font-size: 18px;
+  color: var(--accent-light);
+}
+.auth-metrics div span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.auth-form-pane {
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+}
+.auth-box {
+  width: min(410px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 38px 34px;
+  box-shadow: var(--shadow);
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #080e0d;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 26px;
+}
+.auth-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.auth-tabs button.active {
+  background: var(--surface-elevated);
+  color: var(--accent-light);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.auth-box h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.auth-sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.input-group {
+  display: block;
+  margin-bottom: 16px;
+}
+.input-group span {
+  display: block;
+  font-size: 11px;
+  color: #a3b8b1;
+  margin-bottom: 7px;
+  letter-spacing: 0.04em;
+}
+.input-group input {
+  width: 100%;
+  min-height: 48px;
+  background: #080e0d;
+  border: 1px solid #1f322d;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--text);
+  outline: none;
+  transition: 0.2s;
+}
+.input-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+.btn-emerald {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, #059669, #10b981);
+  color: #04130e;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: 0.2s;
+}
+.btn-emerald:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 185, 129, 0.07);
+  color: var(--accent-light);
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.btn-outline:hover {
+  background: rgba(16, 185, 129, 0.16);
+}
+.status-msg {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--danger);
+  text-align: center;
+}
+
+/* ================= APP SHELL (SIDEBAR + WORKSPACE) ================= */
+.workspace {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+}
+.sidebar {
+  background: #0a110f;
+  border-right: 1px solid var(--border);
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.side-top { display: flex; flex-direction: column; gap: 22px; }
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+.member-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.member-pill:hover { border-color: var(--accent); }
+.member-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.avatar-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #051510;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.member-pill-head strong { display: block; font-size: 14px; }
+.member-pill-head span {
+  font-size: 10px;
+  color: var(--accent-amber);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.wallet-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.wallet-mini div small { display: block; font-size: 10px; color: var(--muted); }
+.wallet-mini div strong { display: block; font-size: 13px; color: var(--accent-light); margin-top: 3px; }
+
+.menu-group-label {
+  font-size: 10px;
+  color: #5b726b;
+  letter-spacing: 0.14em;
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #9cb2ab;
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: 0.18s;
+}
+.side-menu button:hover {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--text);
+}
+.side-menu button.active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+  color: var(--accent-light);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-weight: 650;
+}
+.menu-tag {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-light);
+}
+.side-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.tg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 11px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--border);
+  color: var(--accent-light);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.tg-btn:hover { background: rgba(16, 185, 129, 0.2); }
+
+/* MAIN CONTENT AREA */
+.content-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topbar-slim {
+  height: 68px;
+  padding: 0 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.crumb strong { color: var(--text); font-size: 14px; }
+.quick-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.quick-pills button {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.quick-pills button:hover, .quick-pills button.active {
+  background: var(--accent);
+  color: #04140f;
+  border-color: transparent;
+}
+.mobile-bar { display: none; }
+
+.container {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 32px 64px;
+}
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.view-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.view-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.badge-pill {
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-light);
+  white-space: nowrap;
+}
+
+/* CARDS & BENTO GRID */
+.card {
+  background: linear-gradient(155deg, var(--surface-elevated), var(--surface));
+  border: 1px solid rgba(255,255,255,0.065);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+.bento-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.spotlight {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+  background: linear-gradient(125deg, #112922 0%, #0d1715 75%);
+  border-color: var(--border-strong);
+}
+.spotlight::after {
+  content: "EVE";
+  position: absolute;
+  right: -12px;
+  bottom: -28px;
+  font-size: 120px;
+  font-weight: 900;
+  color: rgba(16, 185, 129, 0.06);
+  pointer-events: none;
+}
+.spotlight h2 { margin: 8px 0 10px; font-size: 24px; line-height: 1.35; }
+.spotlight p { margin: 0; color: #9db5ad; font-size: 13px; line-height: 1.75; max-width: 460px; }
+.cta-row { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.btn-primary-sm {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  background: var(--accent);
+  color: #04130e;
+  font-weight: 750;
+  font-size: 12px;
+}
+.btn-primary-sm:hover { filter: brightness(1.08); }
+
+.account-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.stat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.stat-tile {
+  background: #09100e;
+  border: 1px solid rgba(16, 185, 129, 0.14);
+  border-radius: 12px;
+  padding: 13px;
+}
+.stat-tile span { display: block; font-size: 10px; color: var(--muted); }
+.stat-tile strong { display: block; font-size: 16px; color: var(--accent-light); margin-top: 5px; }
+.meta-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.meta-line strong { color: var(--text); font-weight: 600; }
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.kpi-card { padding: 18px; }
+.kpi-card span { font-size: 11px; color: var(--muted); }
+.kpi-card strong { display: block; font-size: 20px; margin: 8px 0 4px; color: var(--text); }
+.kpi-card small { font-size: 10px; color: var(--accent); font-weight: 600; }
+
+/* GAME LOBBY CARDS */
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lobby-card {
+  cursor: pointer;
+  transition: 0.22s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 185px;
+}
+.lobby-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.lobby-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lobby-chip {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-amber);
+  background: rgba(245, 158, 11, 0.12);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.lobby-card h3 { font-size: 20px; margin: 14px 0 8px; color: var(--accent-light); }
+.lobby-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* FORMS & FINANCE */
+.notice-strip {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.07);
+  border: 1px solid var(--border);
+  color: #a4cfc1;
+  font-size: 12px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.field-box label {
+  display: block;
+  font-size: 11px;
+  color: #a5bab3;
+  margin-bottom: 7px;
+}
+.field-box input, .field-box select {
+  width: 100%;
+  min-height: 46px;
+  background: #080e0d;
+  border: 1px solid #20342e;
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: var(--text);
+  outline: none;
+}
+.field-box input:focus, .field-box select:focus { border-color: var(--accent); }
+.field-box input:disabled { opacity: 0.68; }
+.sub-drawer {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #09110f;
+  border: 1px solid var(--border-strong);
+}
+.feedback-text {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--accent-light);
+  min-height: 18px;
+}
+
+/* TABLE */
+.sec-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 26px 0 12px;
+}
+.sec-bar h3 { margin: 0; font-size: 15px; }
+.sec-bar span { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; }
+.table-box { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 12px;
+}
+th { color: var(--muted); font-size: 10px; letter-spacing: 0.1em; background: rgba(0,0,0,0.18); }
+td.amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tag-ok { color: var(--accent-light); font-size: 11px; margin-left: 6px; }
+.usdt-sub { display: block; font-size: 10px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+.pill-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-light);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* PROFILE & SETTINGS */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.info-tile {
+  background: #0a1210;
+  border: 1px solid rgba(255,255,255,0.055);
+  border-radius: 12px;
+  padding: 16px;
+}
+.info-tile span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.info-tile strong { font-size: 14px; word-break: break-all; }
+.pref-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+.pref-item strong { display: block; font-size: 14px; }
+.pref-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+.toggle-pill {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 99px;
+  background: #233530;
+  position: relative;
+  transition: 0.2s;
+  flex: none;
+}
+.toggle-pill::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #b5c7c1;
+  top: 3px;
+  left: 3px;
+  transition: 0.2s;
+}
+.toggle-pill:checked { background: var(--accent); }
+.toggle-pill::after { left: 21px; background: #04140f; }
+
+.blank-box {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.blank-box .emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 22px;
+  margin: 0 auto 14px;
+}
+
+.snackbar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: #132520;
+  border: 1px solid var(--accent);
+  color: var(--accent-light);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 90;
+}
+.snackbar.show { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .auth-stage { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .workspace { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    left: -290px;
+    top: 0;
+    bottom: 0;
+    width: 268px;
+    z-index: 60;
+    transition: left 0.25s ease;
+  }
+  .sidebar.open { left: 0; }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 50;
+  }
+  .topbar-slim { padding: 0 16px; }
+  .mobile-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent-light);
+    margin-right: 10px;
+  }
+  .bento-hero { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .container { padding: 22px 16px 80px; }
+}
+@media (max-width: 640px) {
+  .quick-pills { display: none; }
+  .lobby-grid, .form-grid-2, .info-cards { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<section id="authView" class="auth-stage">
+  <div class="auth-visual">
+    <div class="auth-logo"><span class="auth-logo-mark">E</span>EVEBET</div>
+    <div class="auth-copy">
+      <h2>새로운 차원의<br><span>PRIVATE LOUNGE</span></h2>
+      <p>라이브 카지노, 스포츠 플랫폼 및 디지털 자산 입출금 내역을 하나의 통합 대시보드에서 빠르고 직관적으로 관리하세요.</p>
+    </div>
+    <div class="auth-metrics">
+      <div><strong>24 / 7</strong><span>INSTANT ACCESS</span></div>
+      <div><strong>USDT · KRW</strong><span>DUAL SETTLEMENT</span></div>
+      <div><strong>VIP TIER</strong><span>DEDICATED HUB</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-pane">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="active">회원 로그인</button>
+        <button type="button" id="tabRegister">초대 코드 가입</button>
+      </div>
+
+      <div id="loginPanel">
+        <h1>EVEBET 접속</h1>
+        <p class="auth-sub">발급받은 전용 계정 정보를 입력해 주세요.</p>
+        <form id="loginForm" novalidate>
+          <label class="input-group">
+            <span>계정 아이디</span>
+            <input id="loginId" type="text" autocomplete="username" autocapitalize="none" placeholder="아이디 입력">
+          </label>
+          <label class="input-group">
+            <span>비밀번호</span>
+            <input id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호 입력">
+          </label>
+          <button class="btn-emerald" type="submit">라운지 입장하기</button>
+        </form>
+        <div id="loginError" class="status-msg" role="status"></div>
+      </div>
+
+      <div id="registerPanel" class="hidden">
+        <h1>신규 멤버 등록</h1>
+        <p class="auth-sub">파트너에게 전달받은 가입 코드를 입력하세요.</p>
+        <label class="input-group">
+          <span>초대 가입 코드</span>
+          <input id="signupCode" type="text" autocomplete="off" placeholder="가입 코드 입력">
+        </label>
+        <button class="btn-emerald" id="signupConfirm" type="button">코드 인증하기</button>
+        <div id="signupError" class="status-msg" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MAIN WORKSPACE ==================== -->
+<div id="drawerBackdrop" class="backdrop hidden"></div>
+<div id="mainApp" class="workspace hidden">
+  <aside id="sidebarNav" class="sidebar">
+    <div class="side-top">
+      <div class="brand-row">
+        <div class="auth-logo" style="font-size:20px"><span class="auth-logo-mark" style="width:30px;height:30px;font-size:15px">E</span>EVEBET</div>
+      </div>
+
+      <div class="member-pill" data-route="profile">
+        <div class="member-pill-head">
+          <div class="avatar-badge">이</div>
+          <div>
+            <strong>이준영 님</strong>
+            <span>✦ VIP LOUNGE</span>
+          </div>
+        </div>
+        <div class="wallet-mini">
+          <div><small>보유머니</small><strong>590원</strong></div>
+          <div><small>보유 포인트</small><strong>0원</strong></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-group-label">NAVIGATION</div>
+        <nav class="side-menu">
+          <button data-route="overview" class="active">대시보드 홈 <span class="menu-tag">HOME</span></button>
+          <button data-route="livecasino">라이브 카지노</button>
+          <button data-route="sportsbook">스포츠 북</button>
+          <button data-route="profile">내 계정 정보</button>
+          <button data-route="bulletin">공지 및 안내</button>
+          <button data-route="preferences">환경 설정</button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="menu-group-label">WALLET &amp; FINANCE</div>
+        <nav class="side-menu">
+          <button data-route="cashin">입금 신청</button>
+          <button data-route="cashout">출금 신청</button>
+          <button data-route="pointswap">포인트 전환</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-bottom">
+      <a class="tg-btn" href="https://t.me/bigbet_support" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21.9 4.1 2.8 11.5c-.8.3-.8 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.6 1 .8 1.4.3l2.6-2.5 4.9 3.6c.6.4 1.3.1 1.5-.6l3.2-15.3c.2-.9-.7-1.6-1.5-1.2zM9.4 14.1l8.2-5.1c.2-.1.4.1.2.3l-6.7 6.1-.3 3.1-1.4-4.4z"/></svg>
+        텔레그램 고객지원
+      </a>
+    </div>
+  </aside>
+
+  <div class="content-wrap">
+    <header class="topbar-slim">
+      <div style="display:flex;align-items:center">
+        <button id="menuToggle" class="mobile-bar" aria-label="메뉴 열기">☰</button>
+        <div class="crumb"><span>EVEBET</span> / <strong id="crumbTitle">대시보드 홈</strong></div>
+      </div>
+      <div class="quick-pills">
+        <button data-route="cashin">입금 신청</button>
+        <button data-route="cashout">출금 신청</button>
+        <button data-route="pointswap">포인트 전환</button>
+      </div>
+    </header>
+
+    <main class="container" id="viewContainer"></main>
+  </div>
+</div>
+
+<div id="snackbar" class="snackbar" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  const ACCOUNT_ID = "hitman";
+  const ACCOUNT_PW = "man991";
+  const MEMBER_NAME = "이준영";
+  const WALLET_ADDR = "TJAw85UWqpcpUEQQvMLhGhYMxUzjyqw9iu";
+  const BANK_INFO = "미설정";
+
+  const depositRecords = [
+    ["2026.11.30 19:51:48", "18,594,720원", "13,320 USDT (TRC-20)"],
+    ["2026.12.03 16:24:15", "20,000,000원", "14,336.918 USDT (ERC-20)"],
+    ["2026.12.06 22:07:45", "13,101,504원", "9,412 USDT (TRC-20)"],
+    ["2026.12.10 11:42:30", "15,000,000원", "10,814.708 USDT (ERC-20)"],
+    ["2026.12.13 14:20:48", "18,225,816원", "13,188 USDT (TRC-20)"],
+    ["2026.12.21 14:16:00", "18,097,320원", "13,114 USDT (TRC-20)"]
+  ];
+  const withdrawRecords = [];
+
+  const routeNames = {
+    overview: "대시보드 홈",
+    livecasino: "라이브 카지노",
+    sportsbook: "스포츠 북",
+    profile: "내 계정 정보",
+    bulletin: "공지 및 안내",
+    preferences: "환경 설정",
+    cashin: "입금 신청",
+    cashout: "출금 신청",
+    pointswap: "포인트 전환"
+  };
+
+  const renderTable = (rows, label) => `
+    <div class="card table-box">
+      <table>
+        <thead>
+          <tr><th>NO.</th><th>처리 일시</th><th>신청 금액</th><th>항목</th><th>진행 상태</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, idx) => `
+            <tr>
+              <td>${String(idx + 1).padStart(2, "0")}</td>
+              <td>${r[0]}</td>
+              <td class="amt">${r[1]}<span class="tag-ok">(승인)</span><span class="usdt-sub">(${r[2]})</span></td>
+              <td>${label}</td>
+              <td><span class="pill-done">● 완료</span></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const sectionHead = (kicker, title, desc, badge = "EVEBET PORTAL") => `
+    <div class="view-header">
+      <div>
+        <div class="kicker">${kicker}</div>
+        <h1>${title}</h1>
+        <p>${desc}</p>
+      </div>
+      <span class="badge-pill">${badge}</span>
+    </div>
+  `;
+
+  function viewOverview() {
+    return `
+      ${sectionHead("DASHBOARD OVERVIEW", `환영합니다, ${MEMBER_NAME}님`, "EVEBET 통합 멤버십 라운지에서 게임 서비스와 자산 현황을 확인하세요.")}
+      <div class="bento-hero">
+        <div class="card spotlight">
+          <div>
+            <div class="kicker">EXCLUSIVE LOUNGE</div>
+            <h2>실시간 라이브 카지노 &amp;<br>글로벌 스포츠 허브</h2>
+            <p>제휴 게임 플랫폼 안내와 코인·원화 입출금 요청 및 승인 내역을 한눈에 조회할 수 있습니다.</p>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary-sm" data-route="livecasino">라이브 카지노 입장</button>
+            <button class="btn-outline" data-route="sportsbook">스포츠 북 보기</button>
+          </div>
+        </div>
+
+        <div class="card account-summary-card">
+          <div>
+            <div class="kicker">WALLET SNAPSHOT</div>
+            <strong style="font-size:17px">${MEMBER_NAME} · ${ACCOUNT_ID}</strong>
+            <div class="stat-pair">
+              <div class="stat-tile"><span>보유머니</span><strong>590원</strong></div>
+              <div class="stat-tile"><span>보유 포인트</span><strong>0원</strong></div>
+            </div>
+          </div>
+          <div>
+            <div class="meta-line"><span>연결 계좌</span><strong>${BANK_INFO}</strong></div>
+            <div class="meta-line" style="margin-top:8px"><span>누적 입금액</span><strong style="color:var(--accent-light)">103,019,360원</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi-card"><span>멤버십 등급</span><strong>VIP</strong><small>VERIFIED CLASS</small></div>
+        <div class="card kpi-card"><span>계정 아이디</span><strong>${ACCOUNT_ID}</strong><small>ACTIVE USER</small></div>
+        <div class="card kpi-card"><span>최근 입금 건수</span><strong>6건</strong><small>ALL APPROVED</small></div>
+        <div class="card kpi-card"><span>정산 네트워크</span><strong>TRC-20 · ERC-20</strong><small>USDT READY</small></div>
+      </div>
+
+      <div class="sec-bar"><h3>최근 입금 승인 내역</h3><span>RECENT DEPOSITS</span></div>
+      ${renderTable([depositRecords[4], depositRecords[5]], "입금")}
+    `;
+  }
+
+  function viewProviders(kind) {
+    const isCasino = kind === "livecasino";
+    const list = isCasino ? [
+      ["EVOLUTION", "LIVE TABLE", "바카라·룰렛·블랙잭 등 실시간 라이브 테이블 제공사 안내입니다."],
+      ["PRAGMATIC PLAY", "SLOTS & LIVE", "인기 슬롯 및 라이브 쇼 콘텐츠 브랜드 안내입니다."]
+    ] : [
+      ["BTI SPORTS", "GLOBAL ODDS", "전 세계 주요 스포츠 리그 실시간 배당 플랫폼 안내입니다."],
+      ["EZ BET", "LIVE MATCH", "빠른 경기 정산 및 라이브 베팅 서비스 안내입니다."]
+    ];
+    return `
+      ${sectionHead(isCasino ? "CASINO LOBBY" : "SPORTS LOBBY", isCasino ? "라이브 카지노" : "스포츠 북", "원하시는 제공사 카드를 선택하여 이용 안내를 확인하세요.")}
+      <div class="notice-strip">안내: 아래 브랜드명은 서비스 구성을 설명하기 위한 텍스트 예시입니다. EVEBET는 해당 브랜드의 공식 사이트·제휴사·운영사가 아닙니다.</div>
+      <div class="lobby-grid">
+        ${list.map(item => `
+          <article class="card lobby-card" role="button" tabindex="0" data-provider="${item[0]}">
+            <div>
+              <div class="lobby-top">
+                <span class="lobby-chip">${item[1]}</span>
+                <span style="color:var(--accent);font-weight:700">↗</span>
+              </div>
+              <h3>${item[0]}</h3>
+              <p>${item[2]}</p>
+            </div>
+            <div style="margin-top:16px;font-size:11px;color:var(--accent-light)">클릭하여 입장 안내 확인</div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function viewProfile() {
+    return `
+      ${sectionHead("MEMBER PROFILE", "내 계정 정보", "등록된 회원 신원, 연결 계좌 및 전용 지갑 주소를 확인합니다.", "VIP CLASS")}
+      <div class="stat-pair" style="margin:0 0 16px">
+        <div class="card stat-tile"><span>현재 보유머니</span><strong style="font-size:20px">590원</strong></div>
+        <div class="card stat-tile"><span>현재 보유 포인트</span><strong style="font-size:20px">0원</strong></div>
+      </div>
+      <div class="card">
+        <div class="info-cards">
+          <div class="info-tile"><span>회원 아이디</span><strong>${ACCOUNT_ID}</strong></div>
+          <div class="info-tile"><span>회원 성명 / 닉네임</span><strong>${MEMBER_NAME}</strong></div>
+          <div class="info-tile"><span>멤버십 등급</span><strong style="color:var(--accent-amber)">VIP</strong></div>
+          <div class="info-tile"><span>최근 이용 내역</span><strong>6건</strong></div>
+          <div class="info-tile"><span>출금 등록 계좌</span><strong>${BANK_INFO}</strong></div>
+          <div class="info-tile"><span>누적 입금액</span><strong style="color:var(--accent-light)">103,019,360원</strong></div>
+          <div class="info-tile" style="grid-column:1/-1"><span>전용 USDT 지갑 주소 (TRC-20)</span><strong>${WALLET_ADDR}</strong></div>
+        </div>
+      </div>
+      <div class="sec-bar"><h3>최근 거래 요약</h3><span>RECENT ACTIVITY</span></div>
+      ${renderTable([depositRecords[4], depositRecords[5]], "개인 내역")}
+    `;
+  }
+
+  function viewPreferences() {
+    return `
+      ${sectionHead("SYSTEM PREFERENCES", "환경 설정", "보안 및 알림 옵션을 관리합니다.")}
+      <div class="card pref-item"><div><strong>등록 회원명</strong><small>현재 등록된 이름: ${MEMBER_NAME}</small></div><span class="badge-pill">인증 완료</span></div>
+      <div class="card pref-item"><div><strong>계정 상세 정보</strong><small>지갑 주소 및 계좌 정보 확인</small></div><button class="btn-outline" data-route="profile">내 계정 보기</button></div>
+      <div class="card pref-item"><div><strong>비밀번호 변경</strong><small>보안 유지를 위해 비밀번호를 주기적으로 변경하세요.</small></div><button class="btn-outline" id="pwChangeBtn">변경 안내</button></div>
+      <div class="card pref-item"><div><strong>실시간 알림 수신</strong><small>입출금 승인 및 공지 알림 표시</small></div><input class="toggle-pill" type="checkbox" checked aria-label="알림 설정"></div>
+      <div class="card pref-item"><div><strong>세션 로그아웃</strong><small>현재 계정을 로그아웃하고 초기 로그인 화면으로 이동합니다.</small></div><button class="btn-outline" id="logoutAction">로그아웃</button></div>
+    `;
+  }
+
+  function viewCashin() {
+    return `
+      ${sectionHead("DEPOSIT CENTER", "입금 신청", "코인 입금 또는 원화 입금 방식을 선택해 신청할 수 있습니다.")}
+      <div class="card">
+        <div class="sec-bar" style="margin:0 0 16px"><h3>입금 요청서 작성</h3><span>DEPOSIT REQUEST</span></div>
+        <div class="form-grid-2">
+          <div class="field-box">
+            <label for="depositAmount">입금 신청 금액 (원)</label>
+            <input id="depositAmount" type="number" min="1" step="1" placeholder="신청 금액을 입력하세요">
+          </div>
+          <div class="field-box">
+            <label for="depositMethod">입금 방식</label>
+            <select id="depositMethod">
+              <option value="coin" selected>코인 입금</option>
+              <option value="krw">원화 입금</option>
+            </select>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="btn-primary-sm" id="depositSubmit" type="button">입금 신청</button>
+          <button class="btn-outline" id="showDepositAccount" type="button">입금 계좌 조회</button>
+          <button class="btn-outline" id="toggleKrwDeposit" type="button">원화 입금</button>
+        </div>
+
+        <div id="krwDepositWrap" class="sub-drawer hidden">
+          <div class="sec-bar" style="margin:0 0 12px"><h3>원화 입금 신청</h3><span>KRW DEPOSIT</span></div>
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="krwDepositAmount">원화 입금 금액 (원)</label>
+              <input id="krwDepositAmount" type="number" min="1" step="1" placeholder="원화 입금 금액 입력">
+            </div>
+            <div class="field-box">
+              <label for="krwDepositor">입금자명</label>
+              <input id="krwDepositor" type="text" value="${MEMBER_NAME}">
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary-sm" id="krwDepositSubmit" type="button">원화 입금 신청</button>
+          </div>
+          <div id="krwDepositResult" class="feedback-text" aria-live="polite"></div>
+        </div>
+
+        <div id="depositPasswordWrap" class="field-box hidden" style="margin-top:16px">
+          <label for="depositViewPassword">계좌 조회 비밀번호</label>
+          <input id="depositViewPassword" type="password" placeholder="비밀번호를 입력하세요">
+        </div>
+
+        <div id="depositResult" class="feedback-text" aria-live="polite"></div>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">입금 계좌는 '입금 계좌 조회' 클릭 후 비밀번호 확인 시 안내됩니다.</p>
+
+        <div class="stat-tile" style="margin-top:18px">
+          <span>누적 입금액</span>
+          <strong style="font-size:19px">103,019,360원</strong>
+        </div>
+      </div>
+
+      <div class="sec-bar"><h3>입금 내역</h3><span>DEPOSIT HISTORY</span></div>
+      ${renderTable(depositRecords, "입금")}
+    `;
+  }
+
+  function viewCashout() {
+    return `
+      ${sectionHead("WITHDRAWAL CENTER", "출금 신청", "등록된 본인 명의 계좌로 출금을 신청합니다.")}
+      <div class="card">
+        <div class="sec-bar" style="margin:0 0 16px"><h3>출금 요청서 작성</h3><span>WITHDRAWAL REQUEST</span></div>
+        <div class="form-grid-2">
+          <div class="field-box">
+            <label for="withdrawAmount">출금 신청 금액 (원)</label>
+            <input id="withdrawAmount" type="number" min="1" step="1" placeholder="출금 금액 입력">
+          </div>
+          <div class="field-box">
+            <label for="withdrawSecondPw">2차 비밀번호</label>
+            <input id="withdrawSecondPw" type="password" inputmode="numeric" placeholder="2차 비밀번호 입력">
+          </div>
+          <div class="field-box">
+            <label>출금 계좌</label>
+            <input type="text" value="${BANK_INFO}" disabled>
+          </div>
+          <div class="field-box">
+            <label>예금주</label>
+            <input type="text" value="${MEMBER_NAME}" disabled>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="btn-primary-sm" id="withdrawSubmit" type="button">출금 신청</button>
+        </div>
+        <div id="withdrawResult" class="feedback-text" aria-live="polite"></div>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0">등록된 출금 정보: ${BANK_INFO} · ${MEMBER_NAME}</p>
+      </div>
+
+      <div class="sec-bar"><h3>출금 내역</h3><span>WITHDRAWAL HISTORY</span></div>
+      ${withdrawRecords.length ? renderTable(withdrawRecords, "출금") : '<div class="notice-strip">표시할 출금 내역이 없습니다.</div>'}
+    `;
+  }
+
+  function navigate(route) {
+    const viewMap = {
+      overview: viewOverview,
+      livecasino: () => viewProviders("livecasino"),
+      sportsbook: () => viewProviders("sportsbook"),
+      profile: viewProfile,
+      bulletin: () => `
+        ${sectionHead("ANNOUNCEMENTS", "공지 및 안내", "EVEBET 운영 공지 및 점검 안내 게시판입니다.")}
+        <div class="card blank-box">
+          <div>
+            <div class="emblem">E</div>
+            <h3 style="margin:0 0 6px;font-size:16px">등록된 공지사항이 없습니다</h3>
+            <p style="margin:0;font-size:12px;color:var(--muted)">새로운 안내 사항이 등록되면 이곳에 게시됩니다.</p>
+          </div>
+        </div>
+      `,
+      preferences: viewPreferences,
+      cashin: viewCashin,
+      cashout: viewCashout,
+      pointswap: () => `
+        ${sectionHead("POINT EXCHANGE", "포인트 전환", "보유 포인트를 머니로 전환하는 메뉴입니다.")}
+        <div class="card blank-box">
+          <div>
+            <div class="emblem">P</div>
+            <h3 style="margin:0 0 6px;font-size:16px">포인트 전환 안내</h3>
+            <p style="margin:0;font-size:12px;color:var(--muted)">포인트 전환 기능은 현재 제공하지 않습니다.</p>
+          </div>
+        </div>
+      `
+    };
+
+    document.querySelectorAll("[data-route]").forEach(el => {
+      el.classList.toggle("active", el.dataset.route === route);
+    });
+    $("crumbTitle").textContent = routeNames[route] || "대시보드 홈";
+    $("viewContainer").innerHTML = (viewMap[route] || viewOverview)();
+    $("sidebarNav").classList.remove("open");
+    $("drawerBackdrop").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toast(msg) {
+    const el = $("snackbar");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  // Auth tab switching
+  $("tabLogin").addEventListener("click", () => {
+    $("tabLogin").classList.add("active");
+    $("tabRegister").classList.remove("active");
+    $("loginPanel").classList.remove("hidden");
+    $("registerPanel").classList.add("hidden");
+  });
+  $("tabRegister").addEventListener("click", () => {
+    $("tabRegister").classList.add("active");
+    $("tabLogin").classList.remove("active");
+    $("registerPanel").classList.remove("hidden");
+    $("loginPanel").classList.add("hidden");
+    $("signupCode").focus();
+  });
+
+  // Login submit
+  $("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = $("loginId").value.trim();
+    const pw = $("loginPw").value;
+    if (!id || !pw) {
+      $("loginError").textContent = "아이디와 비밀번호를 모두 입력해 주세요.";
+      return;
+    }
+    if (id !== ACCOUNT_ID || pw !== ACCOUNT_PW) {
+      $("loginError").textContent = "로그인 정보가 일치하지 않습니다. 다시 확인해 주세요.";
+      return;
+    }
+    $("loginError").textContent = "";
+    $("authView").classList.add("hidden");
+    $("mainApp").classList.remove("hidden");
+    navigate("overview");
+  });
+
+  $("signupConfirm").addEventListener("click", () => {
+    $("signupError").textContent = "존재하지 않는 코드입니다.";
+  });
+
+  // Mobile drawer
+  $("menuToggle").addEventListener("click", () => {
+    $("sidebarNav").classList.toggle("open");
+    $("drawerBackdrop").classList.toggle("hidden");
+  });
+  $("drawerBackdrop").addEventListener("click", () => {
+    $("sidebarNav").classList.remove("open");
+    $("drawerBackdrop").classList.add("hidden");
+  });
+
+  // Delegated actions
+  document.addEventListener("click", (e) => {
+    const routeBtn = e.target.closest("[data-route]");
+    if (routeBtn) {
+      navigate(routeBtn.dataset.route);
+      return;
+    }
+    const providerCard = e.target.closest("[data-provider]");
+    if (providerCard) {
+      toast("입금 신청 후 이용 바랍니다.");
+      return;
+    }
+    if (e.target.id === "logoutAction") {
+      $("mainApp").classList.add("hidden");
+      $("authView").classList.remove("hidden");
+      $("loginPw").value = "";
+      $("loginError").textContent = "";
+      $("signupError").textContent = "";
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (e.target.id === "pwChangeBtn") {
+      toast("비밀번호 변경은 현재 연결되어 있지 않습니다.");
+      return;
+    }
+    if (e.target.id === "showDepositAccount") {
+      const wrap = $("depositPasswordWrap");
+      if (wrap) wrap.classList.remove("hidden");
+      const res = $("depositResult");
+      if (res) res.textContent = "계좌 조회 비밀번호를 입력해 주세요.";
+      return;
+    }
+    if (e.target.id === "toggleKrwDeposit") {
+      const wrap = $("krwDepositWrap");
+      const sel = $("depositMethod");
+      if (wrap) {
+        wrap.classList.toggle("hidden");
+        if (!wrap.classList.contains("hidden") && sel) sel.value = "krw";
+      }
+      return;
+    }
+    if (e.target.id === "krwDepositSubmit") {
+      const amt = Number($("krwDepositAmount")?.value || 0);
+      const res = $("krwDepositResult");
+      if (!Number.isFinite(amt) || amt <= 0) {
+        res.textContent = "원화 입금 금액을 입력해 주세요.";
+        return;
+      }
+      res.textContent = "원화 입금 신청 정보가 확인되었습니다.";
+      return;
+    }
+    if (e.target.id === "depositSubmit") {
+      const amt = Number($("depositAmount")?.value || 0);
+      const res = $("depositResult");
+      if (!Number.isFinite(amt) || amt <= 0) {
+        res.textContent = "입금 신청 금액을 입력해 주세요.";
+        return;
+      }
+      res.textContent = "입금 신청 정보가 확인되었습니다.";
+      return;
+    }
+    if (e.target.id === "withdrawSubmit") {
+      const amt = Number($("withdrawAmount")?.value || 0);
+      const sec = $("withdrawSecondPw")?.value || "";
+      const res = $("withdrawResult");
+      if (!Number.isFinite(amt) || amt <= 0) {
+        res.textContent = "출금 신청 금액을 입력해 주세요.";
+        return;
+      }
+      if (!sec) {
+        res.textContent = "2차 비밀번호를 입력해 주세요.";
+        return;
+      }
+      res.textContent = "출금 신청 정보가 확인되었습니다.";
+      return;
+    }
+  });
+})();
+</script>
+</body>
+</html>
